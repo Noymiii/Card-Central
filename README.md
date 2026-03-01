@@ -1,36 +1,63 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Card Central 🃏
 
-## Getting Started
+Card Central is a modern, high-performance e-commerce platform built specifically for Trading Card Game (TCG) hobby shops. It provides a robust architecture to handle the unique challenges of selling single cards, such as highly volatile pricing, single-stock inventory, and complex product variants (e.g., Near Mint, Lightly Played).
 
-First, run the development server:
+## 🚀 Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **Granular Inventory Management:** Handles diverse card conditions as distinct product variants, each with its own price and stock level.
+- **Atomic Transactions:** Uses optimistic concurrency control and database transactions to prevent race conditions when multiple users try to buy the last copy of a rare card simultaneously.
+- **Secure Payments:** Integrated with PayMongo for seamless and secure checkout experiences, utilizing webhooks for robust order fulfillment.
+- **Admin Dashboard:** A dedicated, secure admin interface for managing inventory, tracking orders, and seeding initial data.
+- **Modern UI/UX:** Built with Tailwind CSS and Framer Motion for a responsive, accessible, and engaging user experience.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🛠️ Tech Stack
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **Frontend:** Next.js 15 (App Router), React 19, TypeScript
+- **Styling:** Tailwind CSS, Framer Motion, Radix UI Primitives, Lucide Icons
+- **Backend & Database:** Supabase (PostgreSQL), Edge Functions
+- **Payments:** PayMongo API
+- **Form Management & Validation:** React Hook Form, Zod
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🏗️ Architecture
 
-## Learn More
+The project follows a clean architecture pattern to separate concerns:
+- `/src/app`: Next.js App Router for all page routes (storefront and admin).
+- `/src/components`: Reusable UI components organized by feature (e.g., `ui`, `admin`, `store`).
+- `/src/lib` & `/src/utils`: Utility functions, database clients, and shared logic.
+- `/supabase`: Database migrations, type definitions, and edge functions.
 
-To learn more about Next.js, take a look at the following resources:
+## 💻 Local Setup
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/Noymiii/Card-Central.git
+   cd Card-Central/card-central
+   ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+2. **Install dependencies:**
+   ```bash
+   npm install
+   ```
 
-## Deploy on Vercel
+3. **Set up Environment Variables:**
+   - Copy the `.env.example` file to `.env.local`:
+     ```bash
+     cp .env.example .env.local
+     ```
+   - Fill in the required variables in `.env.local` with your Supabase and PayMongo keys.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+4. **Initialize Database:**
+   - Follow the Supabase documentation to set up your local database and run the initial migrations located in the `/supabase` directory.
+   - Alternatively, use the seeded demo data by running the provided `src/app/api/seed/route.ts` endpoint (ensure you are an admin).
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+5. **Start Development Server:**
+   ```bash
+   npm run dev
+   ```
+   Open [http://localhost:3000](http://localhost:3000) to view the application.
+
+## 🔒 Security
+
+- **Strict Environment Segregation:** Sensitive keys are never exposed to the client. See `.env.example` for the required configuration.
+- **Security Headers:** The application employs strict HTTP security headers (e.g., `X-Frame-Options: DENY`, `Strict-Transport-Security`) configured in `next.config.ts`.
+- **Server-Side Price Validation:** Final cart totals are *always* calculated on the server using authoritative database data to prevent payload manipulation attacks.
